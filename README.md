@@ -8,13 +8,15 @@ Built as a capstone for a prompt engineering and generative AI lab, the assistan
 
 ### Architecture
 
+<p align="center">
+  <img src="docs/architecture.svg" alt="Architecture diagram" width="680" />
+</p>
+
 A single FAISS index holds two sources: the clinic FAQ (20 entries) and the MediSure health plan policy PDF (7 chunks), each tagged with a `source` field so the model can tell them apart and cite them correctly. `search_clinic_docs` wraps this index as a retriever tool. Three more tools round out the agent: `lookup_medicine_label` for reference-only drug label lookups through openFDA, `calculator` for claim and co-payment arithmetic, and `save_memory` / `recall_memories` for per-patient durable facts, scoped by `patient_id` so no patient can see another's data.
 
 `create_agent` wires all five tools together with `InMemorySaver` for thread-level conversation state, `InMemoryStore` for cross-turn patient memory, `SummarizationMiddleware` to keep long threads bounded, and a recursion limit of 12 so a failing tool call can't loop forever.
 
-<p align="center">
-  <img src="docs/architecture.svg" alt="Architecture diagram" width="680" />
-</p>
+### Tech Stack
 
 | Component | Technology |
 |-----------|------------|
